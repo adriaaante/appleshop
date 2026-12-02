@@ -27,6 +27,12 @@ jobs:
       - run: npm run build
         env:
           KNOPOCHKI_PREVIEW_URL: https://adriaaante.github.io/appleshop/
+      - name: Пост в канал магазина о снижениях и новинках
+        run: npm run announce
+        env:
+          KNOPOCHKI_TELEGRAM_BOT_TOKEN: ${{ secrets.KNOPOCHKI_TELEGRAM_BOT_TOKEN }}
+          KNOPOCHKI_CHANNEL: ${{ vars.KNOPOCHKI_CHANNEL }}
+          KNOPOCHKI_SITE_URL: https://adriaaante.github.io/appleshop
       - name: Сохранить посты и историю цен
         run: |
           git config user.name 'appleshop-bot'
