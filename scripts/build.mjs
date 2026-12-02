@@ -12,8 +12,8 @@ const write = async (p, s) => {
 };
 
 const config = await read('site.config.json');
-// Тестовая копия (GitHub Pages): APPLESHOP_PREVIEW_URL — её адрес; закрыта от поисковиков, чтобы не спорить с боевым доменом.
-const preview = process.env.APPLESHOP_PREVIEW_URL || '';
+// Тестовая копия (GitHub Pages): KNOPOCHKI_PREVIEW_URL — её адрес; закрыта от поисковиков, чтобы не спорить с боевым доменом.
+const preview = process.env.KNOPOCHKI_PREVIEW_URL || '';
 const store = await read('data/posts.json');
 const now = new Date(process.env.BUILD_NOW || Date.now());
 const { products, info } = parseCatalog(store.posts, config, now);

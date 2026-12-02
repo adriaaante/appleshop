@@ -23,10 +23,10 @@ jobs:
       - name: Посты канала
         run: npm run fetch
         env:
-          APPLESHOP_TELEGRAM_BOT_TOKEN: ${{ secrets.APPLESHOP_TELEGRAM_BOT_TOKEN }}
+          KNOPOCHKI_TELEGRAM_BOT_TOKEN: ${{ secrets.KNOPOCHKI_TELEGRAM_BOT_TOKEN }}
       - run: npm run build
         env:
-          APPLESHOP_PREVIEW_URL: https://adriaaante.github.io/appleshop/
+          KNOPOCHKI_PREVIEW_URL: https://adriaaante.github.io/appleshop/
       - name: Сохранить посты и историю цен
         run: |
           git config user.name 'appleshop-bot'

@@ -1,6 +1,6 @@
 // Забирает посты канала в data/posts.json.
 // Источник 1 — веб-версия канала t.me/s/<канал> (видны все посты и их текущий текст после правок).
-// Источник 2 — события бота (getUpdates), если задан APPLESHOP_TELEGRAM_BOT_TOKEN: даёт текст постов,
+// Источник 2 — события бота (getUpdates), если задан KNOPOCHKI_TELEGRAM_BOT_TOKEN: даёт текст постов,
 // которые веб-версия не показывает («Please open Telegram to view this post»).
 import { execFile } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -64,7 +64,7 @@ async function scrapeWeb() {
 }
 
 async function botUpdates() {
-  const token = process.env.APPLESHOP_TELEGRAM_BOT_TOKEN;
+  const token = process.env.KNOPOCHKI_TELEGRAM_BOT_TOKEN;
   if (!token) return [];
   const state = JSON.parse(await readFile(stateFile, 'utf8').catch(() => '{}'));
   const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post']));
@@ -93,8 +93,8 @@ const now = new Date().toISOString();
 
 // С 08.11.2026 канал закрыт (нет публичного адреса): веб-версия пуста, цены приходят только через бота.
 const web = await scrapeWeb();
-if (!web.length && !process.env.APPLESHOP_TELEGRAM_BOT_TOKEN)
-  throw new Error(`t.me/s/${config.channel} не открывается (канал закрыт?), а APPLESHOP_TELEGRAM_BOT_TOKEN не задан — цены взять неоткуда`);
+if (!web.length && !process.env.KNOPOCHKI_TELEGRAM_BOT_TOKEN)
+  throw new Error(`t.me/s/${config.channel} не открывается (канал закрыт?), а KNOPOCHKI_TELEGRAM_BOT_TOKEN не задан — цены взять неоткуда`);
 if (!web.length) console.warn(`t.me/s/${config.channel} не открывается — беру только правки, полученные ботом`);
 const webIds = new Set(web.map((p) => p.id));
 
